@@ -1,0 +1,27 @@
+# Art and all generated output stay local.
+/inputs/
+/build/
+/dist/
+*.webp
+*.png
+*.ico
+*.jpeg
+*.jpg
+*.gif
+*.bmp
+*.zip
+*.exe
+*.pdb
+*.dll
+*.bin
+*.html
+*.log
+*.env
+.env.*
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

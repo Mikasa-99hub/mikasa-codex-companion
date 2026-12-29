@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三笠 · Q版校服｜动作试播</title>
+<style>
+:root{color-scheme:light;--ink:#282533;--quiet:#605a6b;--paper:#fffdfb;--line:#ded6de;--accent:#7e3448;--tint:#f7e7ec}
+*{box-sizing:border-box}body{margin:0;background:#eeeaf0;color:var(--ink);font:15px/1.58 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+.shell{width:min(935px,calc(100% - 36px));margin:48px auto 40px}
+header small{font-size:13px;font-weight:650;letter-spacing:.05em;color:var(--accent)}
+h1{font-size:clamp(27px,4vw,40px);margin:.3rem 0 .25rem;line-height:1.2;letter-spacing:-.02em}
+header p,footer{margin:.5rem 0;color:var(--quiet)}header{margin-bottom:25px}
+.content{display:grid;grid-template-columns:minmax(270px,370px) minmax(0,1fr);gap:16px;align-items:start}
+@media(min-width:671px){.content>section.card{position:sticky;top:12px}}
+.card{border:1px solid var(--line);border-radius:17px;background:var(--paper);padding:18px}
+.stage{height:300px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 66%,#eaedf6 10%,#dce0ed 56%,#d0d3e2 100%);border-radius:11px}
+#pet{width:216px;height:234px;background-repeat:no-repeat;--rows:3;background-size:800% calc(100% * var(--rows))}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+h2{font-size:19px;line-height:1.4;margin:0}
+#info{font-size:12px;color:var(--accent);background:var(--tint);padding:3px 9px;border-radius:40px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#hint{margin:7px 0 12px;color:var(--quiet);min-height:46px}
+.controls{display:flex;gap:7px}.controls button{flex:1}
+.picker{display:grid;gap:16px}.picker section+section{padding-top:13px;border-top:1px solid var(--line)}
+.picker h2{margin:0 0 8px;font-size:16px}.buttons{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+button{background:#f7f4f6;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 5px;min-height:40px;font:inherit;font-size:14px;cursor:pointer}
+button:hover:not(:disabled){border-color:#a77384;background:#faedf1}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+button[aria-pressed="true"]:hover{background:#692b3d;color:#fff}
+button:disabled{cursor:default;color:#8a8190}
+.compass{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.compass b{font-size:12px;display:grid;place-items:center;color:var(--quiet);font-weight:500}
+.look-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.look-grid button{min-height:35px;font-size:13px;padding:4px}
+.note{margin:9px 0 0;color:var(--quiet);font-size:13px}
+footer{margin:14px 0 0;font-size:13px}
+@media(max-width:670px){.content{grid-template-columns:1fr}.shell{margin:24px auto}.stage{height:258px}}
+#thoughts{grid-template-columns:repeat(4,minmax(0,1fr))}
+#seek{width:100%;margin:12px 0 0;accent-color:var(--accent);cursor:pointer}
+#stage{position:relative;user-select:none;touch-action:manipulation}
+#stage::after{content:attr(data-tip);position:absolute;pointer-events:none;bottom:5px;font-size:13px;font-weight:600;color:#6f3747}
+#stage[data-tip]{cursor:pointer}
+@media(max-width:420px){.card{padding:12px}.shell{width:calc(100% - 20px)}.picker button{font-size:13px}#info{font-size:11px}h2{font-size:17px}}
+</style>
+<main class="shell">
+<header><small>CODEX 智能伙伴　·　V7.2</small><h1>三笠 · Q版校服</h1><p>试试把鼠标停在三笠的脸旁，或在她身上连点三下。点选右侧动作后，可暂停并拖动进度条逐帧查看。</p></header>
+<div class="content">
+ <section class="card">
+  <div class="stage" id="stage"><div id="pet" role="img" aria-label="三笠，棕黄色校服和红围巾"></div></div>
+  <input id="seek" type="range" min="0" value="0" aria-label="逐帧查看">
+  <div class="heading"><h2 id="selection">歪头眨眼</h2><span id="info"></span></div>
+  <p id="hint"></p>
+  <div class="controls"><button id="pause" type="button">暂停</button><button id="restart" type="button">从头播放</button><button id="next" type="button">下一帧</button></div>
+ </section>
+ <aside class="card picker" aria-label="动作选择">
+  <section><h2>表情与互动</h2><div class="buttons" id="reactions"></div></section>
+  <section><h2>思念艾伦</h2><div class="buttons" id="thoughts"></div></section>
+  <section><h2>互动与长待机</h2><div class="buttons" id="campus"></div></section>
+  <section><h2>状态动作</h2><div class="buttons" id="actions"></div></section>
+  <section><h2>八向小跑</h2><div class="compass" id="run"></div></section>
+  <section><h2>16 向转身</h2><div class="look-grid" id="gaze"></div><p class="note">0° 朝上，顺时针排列。点选角度查看转身姿势。</p></section>
+ </aside>
+</div>
+<footer>试播页会循环播放。在 Codex 里，鼠标移远后每待机 35 秒播放一次。思念艾伦、侧蹲画圈、吃饭团和拉起围巾每轮各一次，跨轮不连播同一种。托盘菜单可直接点播。</footer>
+</main>
+<script id="assets" type="application/json">__CLIP_DATA__</script>
+<script>
+'use strict';
+const clips = JSON.parse(document.getElementById('assets').textContent);
+const $ = id => document.getElementById(id);
+const btn = (text, parent, action)=> {
+ const b = document.createElement('button');
+ b.type = 'button'; b.textContent = text; b.setAttribute('aria-pressed','false');
+ b.addEventListener('click',action); $(parent).append(b); return b;
+};
+let selection, frame=0, time=0, playing=false, lastPaint=-1, ticket=0;
+const stateButtons = new Map(), headings=[];
+for(const c of clips) {
+ if(c.id==='gaze') continue;
+ if(c.row===2) {
+  const centre=document.createElement('b');centre.textContent='拖动方向';
+  stateButtons.set(c.id,btn('← '+c.title,'run',()=>choose(c.id)));
+  $('run').append(centre);continue;
+ }
+ const arrows={nw:'↖ ',n:'↑ ',ne:'↗ ',e:'→ ',sw:'↙ ',s:'↓ ',se:'↘ '};
+ const thought=c.id.startsWith('thought');
+ const b=btn(thought?c.title.slice(5):(arrows[c.id]||'')+c.title,thought?'thoughts':c.extra?'reactions':c.local?'campus':c.run?'run':'actions',()=>choose(c.id));
+ if(c.id==='done') b.setAttribute('aria-label',c.title);
+ stateButtons.set(c.id,b);
+}
+for(let i=0;i<16;i++) {
+ const heading=22.5*i;
+ const labels=['上','上偏右','右上','右偏上','右','右偏下','右下','下偏右','下','下偏左','左下','左偏下','左','左偏上','左上','上偏左'];
+ const b=btn(heading+'°','gaze',()=>choose('gaze',i));
+ b.setAttribute('aria-label',heading+'° '+labels[i]);headings.push(b);
+}
+let randomMode=false, lastIdle='', lastPortrait='', remaining=[];
+const randomButton = btn('随机待机','campus',()=>choose('randomIdle'));
+randomButton.id='randomIdle';
+function nextIdle(){
+ if(!remaining.length) remaining=['thought','squat','lunch','sigh'];
+ const eligible=remaining.filter(name=>name!==lastIdle);
+ const pick=items=>items[Math.floor(Math.random()*items.length)];
+ lastIdle=pick(eligible);
+ remaining.splice(remaining.indexOf(lastIdle),1);
+ if(lastIdle==='thought'){
+  const portraits=clips.filter(c=>c.id.startsWith('thought')&&c.id!==lastPortrait);
+  lastPortrait=pick(portraits).id;
+  return lastPortrait;
+ }
+ return lastIdle==='squat'?pick(['squatL','squatR']):lastIdle;
+}
+const assets = new Map();
+function load(c) {
+ if (!assets.has(c.id)) {
+  const picture = new Image();
+  picture.src=c.image;
+  assets.set(c.id,picture.decode().then(()=>picture));
+ }
+ return assets.get(c.id);
+}
+function paint(i) {
+ if(i===lastPaint)return;
+ lastPaint=frame=i;
+ $('seek').value=i;
+ $('pet').style.backgroundPosition=(100*(i%8)/7)+'% '+(100*Math.floor(i/8)/(selection.rows-1))+'%';
+ if(selection.id==='gaze') {
+  $('info').textContent=(i*22.5)+'°';
+  for(let j=0;j<16;j++) headings[j].setAttribute('aria-pressed',String(i===j));
+ }else {
+  $('info').textContent=(selection.run && selection.count===24?'0.64 秒 · ':'')+(i+1)+' / '+selection.count+' 帧';
+ }
+}
+function flags(){
+ $('pause').disabled=selection.id==='gaze'&&!playing;
+ $('pause').textContent=playing?'暂停':'继续';
+ $('restart').textContent=selection.id==='gaze'?'顺时针看一圈':'从头播放';
+}
+async function choose(id, angle, continuing=false) {
+ const shuffle=id==='randomIdle';
+ if(shuffle)id=nextIdle();
+ const n=++ticket;
+ const c=clips.find(x=>x.id===id)||clips[0];
+ playing=false;
+ try { await load(c); } catch {
+  $('hint').textContent='浏览器未能读取预览图。请重新生成试播页后打开。';return;
+ }
+ if(n!==ticket)return;
+ randomMode=shuffle;
+ randomButton.setAttribute('aria-pressed',String(shuffle));
+ selection=c;
+ $('seek').max=c.count-1;
+ $('pet').style.setProperty('--rows',c.rows);
+ $('pet').style.backgroundImage='url("'+c.image+'")';
+ $('selection').textContent=c.id.startsWith('thought')?'思念艾伦 · '+c.title.slice(5):c.title;
+ $('hint').textContent=c.description;
+ for(const [key,b] of stateButtons) b.setAttribute('aria-pressed',String(key===c.id));
+ for(const b of headings) b.setAttribute('aria-pressed','false');
+ const start=angle ?? (c.run && c.id===id ? 8 : 0);
+ lastPaint=-1;
+ paint(start);
+ playing=continuing || c.id!=='gaze'&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ time=performance.now()-start*c.ms;
+ flags();
+}
+$('pause').addEventListener('click',()=>{
+ if(!selection)return;
+ playing=!playing;time=performance.now()-frame*selection.ms;flags();
+});
+$('restart').addEventListener('click',()=>{
+ if(!selection)return;
+ time=performance.now();playing=true;paint(0);flags();
+});
+$('seek').addEventListener('input',()=>{
+ if(!selection)return;
+ playing=false;paint(Number($('seek').value));flags();
+});
+$('next').addEventListener('click',()=>{
+ if(!selection)return;
+ playing=false;paint((frame+1)%selection.count);flags();
+});
+function advance(now) {
+ if(playing&&selection) {
+  const index=Math.max(0,Math.floor((now-time)/selection.ms));
+  if(randomMode&&index>=selection.count) {
+   choose('randomIdle',0,true);
+  } else if(selection.id==='gaze'&&index>=16) {
+   playing=false;paint(0);flags();
+  } else paint(index%selection.count);
+ }
+ requestAnimationFrame(advance);
+}
+let hover=null,side='',origin=null,pokes=[];
+const stage=$('stage');
+function relative(e){
+ const box=$('pet').getBoundingClientRect();
+ return [(e.clientX-box.left)*192/box.width-96,(e.clientY-box.top)*208/box.height];
+}
+function leave(){
+ clearTimeout(hover);origin=null;side='';delete stage.dataset.tip;
+}
+stage.addEventListener('pointerleave',leave);
+stage.addEventListener('pointerdown',leave);
+stage.addEventListener('pointermove',e=>{
+ if(e.buttons||e.pointerType==='touch')return;
+ const [x,y]=relative(e);
+ if(Math.abs(x)<23||Math.abs(x)>115||y<39||y>108){leave();return;}
+ const next=x<0?'tapL':'tapR';
+ if(next===side && (!origin || Math.hypot(x-origin[0],y-origin[1])<=15))return;
+ leave();side=next;origin=[x,y];stage.dataset.tip=(x<0?'左':'右')+'侧击掌 · 停住一下';
+ hover=setTimeout(()=>{origin=null;delete stage.dataset.tip;choose(next,0,true);},650);
+});
+stage.addEventListener('click',e=>{
+ const [x,y]=relative(e);
+ if(Math.abs(x)>=(y<96?35:26)||y<19||y>=163){pokes=[];return;}
+ const now=performance.now();
+ pokes=pokes.filter(t=>now-t<=1350);pokes.push(now);
+ if(pokes.length>=3){pokes=[];choose('angry',0,true);}
+});
+choose(location.hash.slice(1)||'tapR');
+requestAnimationFrame(advance);
+</script>
+</html>

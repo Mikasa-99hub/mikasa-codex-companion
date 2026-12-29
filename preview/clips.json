@@ -1,0 +1,318 @@
+[
+  {
+    "id": "idle",
+    "row": 0,
+    "title": "歪头眨眼",
+    "count": 96,
+    "description": "待机时轻轻歪头和眨眼。",
+    "rows": 12,
+    "run": false,
+    "ms": 40
+  },
+  {
+    "id": "wave",
+    "row": 3,
+    "title": "抬手打招呼",
+    "count": 32,
+    "description": "Codex 发出见面提示时抬手打招呼。",
+    "rows": 4,
+    "run": false,
+    "ms": 40
+  },
+  {
+    "id": "jump",
+    "row": 4,
+    "title": "雀跃",
+    "count": 32,
+    "description": "指针进入宠物区域时可触发雀跃。落地回到站姿。",
+    "rows": 4,
+    "run": false,
+    "ms": 40
+  },
+  {
+    "id": "surprise",
+    "row": 5,
+    "title": "吃惊冒汗",
+    "count": 32,
+    "description": "任务失败时，瞪大眼睛、冒汗，额前的黑色排线交替变换。",
+    "rows": 4,
+    "run": false,
+    "ms": 40
+  },
+  {
+    "id": "wait",
+    "row": 6,
+    "title": "蹭围巾、合掌",
+    "count": 96,
+    "description": "等待输入时双手收在胸前，蹭围巾后皱眉合掌。",
+    "rows": 12,
+    "run": false,
+    "ms": 40
+  },
+  {
+    "id": "work",
+    "row": 7,
+    "title": "托腮、翻书",
+    "count": 96,
+    "description": "任务进行中先托腮，翻一页书后回到思考姿势。",
+    "rows": 12,
+    "run": false,
+    "ms": 40
+  },
+  {
+    "id": "done",
+    "row": 8,
+    "title": "调查兵团敬礼",
+    "count": 96,
+    "description": "任务完成时，右拳抵左胸，左手背后，保持自然神情并轻轻点头。",
+    "rows": 12,
+    "run": false,
+    "ms": 40
+  },
+  {
+    "id": "gaze",
+    "row": 9,
+    "title": "16 向转身",
+    "count": 16,
+    "description": "选方向查看一帧。也可让宠物顺时针看一圈。",
+    "rows": 2,
+    "run": false,
+    "ms": 145
+  },
+  {
+    "id": "nw",
+    "row": 14,
+    "title": "左上",
+    "count": 24,
+    "description": "向左上拖动。背向侧跑，身体会遮住远侧手臂。",
+    "rows": 3,
+    "run": true,
+    "ms": 26.666666666666668
+  },
+  {
+    "id": "n",
+    "row": 11,
+    "title": "上",
+    "count": 24,
+    "description": "向上拖动。两臂从肩膀两侧交替摆动，前臂收在胸前。",
+    "rows": 3,
+    "run": true,
+    "ms": 26.666666666666668
+  },
+  {
+    "id": "ne",
+    "row": 13,
+    "title": "右上",
+    "count": 24,
+    "description": "向右上拖动。近侧拳头与身体侧面的袖口相连。",
+    "rows": 3,
+    "run": true,
+    "ms": 26.666666666666668
+  },
+  {
+    "id": "w",
+    "row": 2,
+    "title": "左",
+    "count": 144,
+    "description": "向左拖动时的小跑。每步态周期 24 帧，六轮中眨一次眼。可拖到第 64 帧查看。",
+    "rows": 18,
+    "run": true,
+    "ms": 26.666666666666668
+  },
+  {
+    "id": "e",
+    "row": 1,
+    "title": "右",
+    "count": 144,
+    "description": "向右拖动时的小跑。每步态周期 24 帧，六轮中眨一次眼。可拖到第 64 帧查看。",
+    "rows": 18,
+    "run": true,
+    "ms": 26.666666666666668
+  },
+  {
+    "id": "sw",
+    "row": 16,
+    "title": "左下",
+    "count": 24,
+    "description": "向左下拖动时的小跑。",
+    "rows": 3,
+    "run": true,
+    "ms": 26.666666666666668
+  },
+  {
+    "id": "s",
+    "row": 12,
+    "title": "下",
+    "count": 24,
+    "description": "向下拖动时的小跑。",
+    "rows": 3,
+    "run": true,
+    "ms": 26.666666666666668
+  },
+  {
+    "id": "se",
+    "row": 15,
+    "title": "右下",
+    "count": 24,
+    "description": "向右下拖动时的小跑。",
+    "rows": 3,
+    "run": true,
+    "ms": 26.666666666666668
+  },
+  {
+    "id": "thought0",
+    "title": "思念 · 挠头",
+    "local": true,
+    "description": "随机待机动作。三笠低头捧起围巾，轻轻贴到脸边。云朵里随机出现艾伦的一个表情，连续两次不重复。",
+    "ms": 40,
+    "run": false,
+    "count": 144,
+    "rows": 18
+  },
+  {
+    "id": "thought1",
+    "title": "思念 · 咧嘴笑",
+    "local": true,
+    "description": "随机待机动作。三笠低头捧起围巾，轻轻贴到脸边。云朵里随机出现艾伦的一个表情，连续两次不重复。",
+    "ms": 40,
+    "run": false,
+    "count": 144,
+    "rows": 18
+  },
+  {
+    "id": "thought2",
+    "title": "思念 · 欢呼",
+    "local": true,
+    "description": "随机待机动作。三笠低头捧起围巾，轻轻贴到脸边。云朵里随机出现艾伦的一个表情，连续两次不重复。",
+    "ms": 40,
+    "run": false,
+    "count": 144,
+    "rows": 18
+  },
+  {
+    "id": "thought3",
+    "title": "思念 · 星星眼",
+    "local": true,
+    "description": "随机待机动作。三笠低头捧起围巾，轻轻贴到脸边。云朵里随机出现艾伦的一个表情，连续两次不重复。",
+    "ms": 40,
+    "run": false,
+    "count": 144,
+    "rows": 18
+  },
+  {
+    "id": "squatL",
+    "title": "向左下画圈",
+    "local": true,
+    "description": "随机待机动作。三笠随机朝左下或右下看，慢慢蹲下。手指在地上画两圈，再撑着膝盖起身。",
+    "ms": 32,
+    "run": false,
+    "count": 176,
+    "rows": 22
+  },
+  {
+    "id": "squatR",
+    "title": "向右下画圈",
+    "local": true,
+    "description": "随机待机动作。三笠随机朝左下或右下看，慢慢蹲下。手指在地上画两圈，再撑着膝盖起身。",
+    "ms": 32,
+    "run": false,
+    "count": 176,
+    "rows": 22
+  },
+  {
+    "id": "lunch",
+    "title": "吃饭团",
+    "local": true,
+    "description": "随机待机动作。双手捧起饭团，咬一口再慢慢嚼。",
+    "ms": 40,
+    "run": false,
+    "count": 112,
+    "rows": 14
+  },
+  {
+    "id": "tapL",
+    "title": "向左击掌",
+    "local": true,
+    "description": "在画面左侧脸颊旁停约 0.65 秒。挪开再回来可再击掌，也可右键托盘图标选「向左击掌」。",
+    "ms": 40,
+    "run": false,
+    "count": 52,
+    "rows": 7
+  },
+  {
+    "id": "tapR",
+    "title": "向右击掌",
+    "local": true,
+    "description": "在画面右侧脸颊旁停约 0.65 秒。挪开再回来可再击掌，也可右键托盘图标选「向右击掌」。",
+    "ms": 40,
+    "run": false,
+    "count": 52,
+    "rows": 7
+  },
+  {
+    "id": "angry",
+    "title": "黑脸怒视",
+    "description": "1.35 秒内在脸或上半身连点三次。按住、拖动和消息按钮不计入。",
+    "local": true,
+    "extra": true,
+    "count": 68,
+    "ms": 40,
+    "rows": 9,
+    "run": false
+  },
+  {
+    "id": "gloom",
+    "title": "阴沉半眯眼",
+    "description": "持续显示托腮或翻书约 1.65 秒后，三笠压低眼神，额前的排线轻轻颤动。",
+    "local": true,
+    "extra": true,
+    "count": 92,
+    "ms": 40,
+    "rows": 12,
+    "run": false
+  },
+  {
+    "id": "fold",
+    "title": "皱眉抱臂",
+    "description": "持续显示等待输入约 1.95 秒后，三笠皱眉合掌，再交叉双臂。",
+    "local": true,
+    "extra": true,
+    "count": 100,
+    "ms": 40,
+    "rows": 13,
+    "run": false
+  },
+  {
+    "id": "sigh",
+    "title": "拉起围巾",
+    "description": "第四种随机待机。闭眼把围巾拉到嘴边，轻声念一句「艾伦……」。",
+    "local": true,
+    "extra": true,
+    "count": 116,
+    "ms": 40,
+    "rows": 15,
+    "run": false
+  },
+  {
+    "id": "calm",
+    "title": "平静举掌",
+    "description": "每次识别到打招呼时，随机选择平静举掌或原来的开心挥手。",
+    "local": true,
+    "extra": true,
+    "count": 48,
+    "ms": 40,
+    "rows": 6,
+    "run": false
+  },
+  {
+    "id": "chin",
+    "title": "托腮再举掌",
+    "description": "在托盘菜单的「其他动作」里点选。任务完成时依旧会敬礼。",
+    "local": true,
+    "extra": true,
+    "count": 84,
+    "ms": 40,
+    "rows": 11,
+    "run": false
+  }
+]
