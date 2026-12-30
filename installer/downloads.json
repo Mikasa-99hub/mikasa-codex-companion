@@ -1,0 +1,38 @@
+{
+  "notice": {
+    "url": "https://raw.githubusercontent.com/tkn1540654460-oss/mikasa_junior_high_chatgpt_pet/187002434ab5a6f27e1c361b68d54bc3c702f39d/mikasa-junior-high-pet/NOTICE.md",
+    "file": "UPSTREAM-NOTICE.md",
+    "sha256": "47e01de44d5ebec2ff24d284f69f4a87f0c3d85964984ffbbc9f71b04e7ddb48"
+  },
+  "art": {
+    "url": "https://raw.githubusercontent.com/tkn1540654460-oss/mikasa_junior_high_chatgpt_pet/187002434ab5a6f27e1c361b68d54bc3c702f39d/mikasa-junior-high-pet/spritesheet.webp",
+    "blob": "https://api.github.com/repos/tkn1540654460-oss/mikasa_junior_high_chatgpt_pet/git/blobs/05b4fbc0b8d1c46f68295e71d40918a747f627ee",
+    "file": "uniform-spritesheet.webp",
+    "sha256": "0cbfbeb12f19a9ad6e1452763a0207f10729ee72fa09f5ac46f12c5a5e1ab355"
+  },
+  "numpy": {
+    "url": "https://files.pythonhosted.org/packages/2d/57/8aeaf160312f7f489dea47ab61e430b5cb051f59a98ae68b7133ce8fa06a/numpy-2.3.5-cp312-cp312-win_amd64.whl",
+    "file": "numpy-2.3.5-cp312-cp312-win_amd64.whl",
+    "sha256": "86945f2ee6d10cdfd67bcb4069c1662dd711f7e2a4343db5cecec06b87cf31aa"
+  },
+  "pillow": {
+    "url": "https://files.pythonhosted.org/packages/ff/cd/73a79ecdc822076002eb24b5e1e4a530b0bb5310fcb6d239abbec877110b/pillow-13.0.0-cp312-cp312-win_amd64.whl",
+    "file": "pillow-13.0.0-cp312-cp312-win_amd64.whl",
+    "sha256": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b"
+  },
+  "python": {
+    "url": "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip",
+    "file": "python-3.12.10-embed-amd64.zip",
+    "sha256": "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3"
+  },
+  "opencv": {
+    "url": "https://files.pythonhosted.org/packages/4a/90/b338326131ccb2aaa3c2c85d00f41822c0050139a4bfe723cfd95455bd2d/opencv_python_headless-4.13.0.92-cp37-abi3-win_amd64.whl",
+    "file": "opencv_python_headless-4.13.0.92-cp37-abi3-win_amd64.whl",
+    "sha256": "77a82fe35ddcec0f62c15f2ba8a12ecc2ed4207c17b0902c7a3151ae29f37fb6"
+  },
+  "font": {
+    "url": "https://fonts.gstatic.com/l/font?kit=k3kCo84MPvpLmixcA63oeAL7Iqp5IZJF9bmaGzjCnYxVZBZTWpT1Vt_lkaVW1Q&skey=cf0bb10b5602fdc3&v=v41",
+    "file": "NotoSansSC-subset.ttf",
+    "sha256": "476a4e094ca7b8b542511401fb0cd96f10feba74713df5872da82ffab19abc9a"
+  }
+}

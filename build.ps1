@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [switch]$Test,
-    [string]$Assets = (Join-Path $PSScriptRoot 'build\assets'),
+    [string]$Assets,
     [string]$Destination
 )
 $ErrorActionPreference = 'Stop'
@@ -11,6 +11,7 @@ if (!(Test-Path -LiteralPath $csc -PathType Leaf)) {
     throw 'A Windows x64 installation of .NET Framework 4.8 is required.'
 }
 $build = Join-Path $PSScriptRoot 'build'
+if (!$Assets) { $Assets = Join-Path $build 'assets' }
 $src = Join-Path $PSScriptRoot 'src'
 $Assets = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Assets)
 [IO.Directory]::CreateDirectory($build) | Out-Null
@@ -75,5 +76,15 @@ if ($Test) {
     if ($artwork) { & $Destination --render } else { & $Destination }
     if ($LASTEXITCODE -ne 0) { throw "Test failure $LASTEXITCODE" }
 } else {
-    Get-FileHash -Algorithm SHA256 -LiteralPath $Destination
+    $file = [IO.File]::OpenRead($Destination)
+    try {
+        $sha = [Security.Cryptography.SHA256]::Create()
+        try {
+            [pscustomobject]@{
+                Algorithm = 'SHA256'
+                Hash = [BitConverter]::ToString($sha.ComputeHash($file)).Replace('-', '')
+                Path = $Destination
+            }
+        } finally { $sha.Dispose() }
+    } finally { $file.Dispose() }
 }

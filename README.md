@@ -4,13 +4,27 @@
 
 **上游素材与致谢**　感谢 [tkn1540654460-oss](https://github.com/tkn1540654460-oss) 制作并公开 [Mikasa Junior High Codex Pet](https://github.com/tkn1540654460-oss/mikasa_junior_high_chatgpt_pet)。本项目的校服造型、基础动作帧和 16 向视角取自该项目的 V2 图集。我们在这些素材的基础上重排动作、生成过渡帧，并开发了本地交互程序。详见[素材来源与权利说明](NOTICE.md)。
 
-**v7.2.0 源码版**　可以直接[运行无素材测试](#无素材测试)。生成可安装的宠物需要自备有权使用的素材。仓库不附图集、头像、图标或预编译程序。[查看本次更新](CHANGELOG.md)
+## Windows x64 一句话安装
+
+在 Windows 版 Codex 里发送这句话。
+
+> 帮我在当前 Codex 安装并启用三笠校服版 https://github.com/Mikasa-99hub/mikasa-codex-companion
+
+Codex 请下载 [v7.2.1 安装包](https://github.com/Mikasa-99hub/mikasa-codex-companion/releases/download/v7.2.1/mikasa-codex-companion-v7.2.1-setup.zip)，解压整包后在解压目录运行下方命令并等待完成。手动安装也可以双击解压后的 **Install.cmd**。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+安装器需要 Windows 10/11 x64、.NET Framework 4.8 和联网。Release 安装包自带临时编译依赖，安装时从上游下载指定提交的校服图集，在本机生成动画和交互程序。无需提前安装 Python 或准备图片。安装后会通过 Codex 的配置接口选中三笠，启用宠物可见，并启动托盘互动。若悬浮窗处于关闭状态，按 **Win + Alt + P** 打开 Mini。若仍显示旧角色，重新打开 Codex 即可。
+
+安装包包含本仓库的安装脚本和构建源码。安装器会备份同名旧版本。首次安装需要几分钟。若 Codex 请求联网、执行脚本或写入用户目录的权限，请在本机确认。公开安装版用四张新绘制的思念表情和围巾图标，支持八向跑步、敬礼、鼠标跟随、左右击掌和四种待机。上游素材的来源和原作品声明见下文。[查看更新记录](CHANGELOG.md)
 
 ## 来源与作品声明
 
 本项目来源于 [tkn1540654460-oss/mikasa_junior_high_chatgpt_pet](https://github.com/tkn1540654460-oss/mikasa_junior_high_chatgpt_pet)，对照版本为 [提交 187002434ab5a6f27e1c361b68d54bc3c702f39d](https://github.com/tkn1540654460-oss/mikasa_junior_high_chatgpt_pet/commit/187002434ab5a6f27e1c361b68d54bc3c702f39d)。校服造型、基础画格和 16 向视角均以该仓库为上游来源，本仓库是在其基础上的非官方扩展。
 
-上游仓库的作品声明原文如下。此声明同时作为本项目的同人作品声明，请与 [NOTICE.md](NOTICE.md) 一起保留。
+本项目同为非官方、非商业同人作品。以下原文保留自上游。原文所述素材包指上游发行内容。[素材来源与权利说明](NOTICE.md)
 
 > This is an unofficial, non-commercial fan-made Codex pet inspired by Mikasa Ackerman and *Attack on Titan: Junior High*. It is not affiliated with, endorsed by, or sponsored by the creators, publishers, studios, licensors, or other rights holders of *Attack on Titan*.
 >
@@ -20,9 +34,9 @@
 
 ## 与原仓库的区别
 
-对照版本为上游提交 [`1870024`](https://github.com/tkn1540654460-oss/mikasa_junior_high_chatgpt_pet/commit/187002434ab5a6f27e1c361b68d54bc3c702f39d)。V2 和 V3 是 Codex 图集格式，v7.2.0 是本项目的版本号。
+对照版本为上游提交 [`1870024`](https://github.com/tkn1540654460-oss/mikasa_junior_high_chatgpt_pet/commit/187002434ab5a6f27e1c361b68d54bc3c702f39d)。V2 和 V3 是 Codex 图集格式。v7.2.1 沿用 v7.2.0 的动作，增加一键安装。
 
-| 场景 | 上游 Mikasa Junior High · V2 | 本项目 · v7.2.0 |
+| 场景 | 上游 Mikasa Junior High · V2 | 本项目 · v7.2.1 |
 | --- | --- | --- |
 | 图集 | 一张 8 列 × 11 行的 WebP，由客户端切换格子 | 8 列 × 17 行的 V3 动态 PNG，192 个时间帧，按脚底位置对齐 |
 | 拖动小跑 | 左、右两个方向，含闭眼姿势 | 增加上下及四个斜向，共八向。每个步态周期 24 帧、640 毫秒，左右跑每六轮眨一次眼 |
@@ -63,6 +77,8 @@
 未生成 `build/assets/` 时，脚本用空白图和测试数据验证调度。测试包含 12,000 次随机待机、跨轮去重、双侧击掌、三连点、拖动、九项点播和任务切换。已有完整素材时，测试还会渲染并检查 1,748 个姿势与动作帧。无需启动 Codex，也不会移动系统鼠标。
 
 ## 从本地素材构建
+
+以下步骤适合自行替换素材或开发。使用上方一键安装时，可直接跳过本节。
 
 使用 64 位 Python 3.12。渲染器按特定校服图集的布局、五官和关节位置绘制，其他比例或姿势需要调整代码。每个输入都应具备相应的使用许可。
 
@@ -105,6 +121,8 @@ py -3.12 -m venv .venv
 程序通过 Windows UI Automation 定位 Codex 宠物窗口，根据鼠标位置、按键状态和宠物区域的局部画面判断动作，用可穿透点击的透明窗口绘制。工作与等待由可见画面识别，时长从识别到对应姿势开始计算。窗口遮挡、客户端样式变化或原生动作过短都可能影响触发。程序不读取对话内容，不保存桌面截图，不上传数据，无需 API 密钥。
 
 ## 源码导航
+
+- [安装入口](install.ps1) · [下载清单](installer/downloads.json) · [表情与图标](installer/draw_inputs.py) · [Codex 外观配置](installer/activate.ps1)
 
 - [图集生成](animation/render.py) · [APNG 时序](animation/atlas.py) · [八向跑步](animation/uniform_directions.py)
 - [动作绘制](animation/reactions.py) · [交互图集与识别数据](animation/reaction_assets.py) · [试播页生成](animation/preview.py)

@@ -1,5 +1,12 @@
 # 更新记录
 
+## v7.2.1 · Windows 一键安装
+
+- 从 GitHub 下载并解压安装包后，运行 Install.cmd 或 install.ps1 即可构建、安装并启用三笠。
+- Release 安装包自带临时编译依赖。图集下载支持 GitHub 原始文件与 Blob API，并校验 SHA-256。
+- 校服图集从所署名的上游固定提交下载，保留原作品声明。四张思念表情和围巾图标在本机绘制。
+- 自动查找 Codex 目录，校验生成物，备份同名旧版本。通过 Codex 配置接口选中三笠并启用宠物可见。
+
 ## v7.2.0 · 左右击掌与角色互动
 
 感谢 [tkn1540654460-oss 的 Mikasa Junior High Codex Pet](https://github.com/tkn1540654460-oss/mikasa_junior_high_chatgpt_pet)。校服造型、基础动作和 16 向视角取自该项目的 [V2 图集及说明](https://github.com/tkn1540654460-oss/mikasa_junior_high_chatgpt_pet/tree/187002434ab5a6f27e1c361b68d54bc3c702f39d)。本项目在此基础上开发了 V3 动画生成器、Windows 鼠标交互程序与离线试播工具。
