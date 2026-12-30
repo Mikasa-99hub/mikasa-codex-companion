@@ -10,15 +10,19 @@
 
 > 帮我在当前 Codex 安装并启用三笠校服版 https://github.com/Mikasa-99hub/mikasa-codex-companion
 
-Codex 请下载 [v7.2.1 安装包](https://github.com/Mikasa-99hub/mikasa-codex-companion/releases/download/v7.2.1/mikasa-codex-companion-v7.2.1-setup.zip)，解压整包后在解压目录运行下方命令并等待完成。手动安装也可以双击解压后的 **Install.cmd**。
+Codex 请克隆 `v7.2.1`，或下载并解压 [v7.2.1 源码 ZIP](https://github.com/Mikasa-99hub/mikasa-codex-companion/archive/refs/tags/v7.2.1.zip)。在含有 `install.ps1` 的目录运行下方命令并等待完成。手动安装可以双击同目录的 **Install.cmd**。
+
+```shell
+git clone --depth 1 --branch v7.2.1 https://github.com/Mikasa-99hub/mikasa-codex-companion.git
+```
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-安装器需要 Windows 10/11 x64、.NET Framework 4.8 和联网。Release 安装包自带临时编译依赖，安装时从上游下载指定提交的校服图集，在本机生成动画和交互程序。无需提前安装 Python 或准备图片。安装后会通过 Codex 的配置接口选中三笠，启用宠物可见，并启动托盘互动。若悬浮窗处于关闭状态，按 **Win + Alt + P** 打开 Mini。若仍显示旧角色，重新打开 Codex 即可。
+安装器需要 Windows 10/11 x64、.NET Framework 4.8 和联网。脚本会自动准备临时编译依赖，从上游下载指定提交的校服图集，并在本机生成动画和交互程序。无需提前安装 Python 或准备图片。安装后会通过 Codex 的配置接口选中三笠，启用宠物可见，并启动托盘互动。若悬浮窗处于关闭状态，按 **Win + Alt + P** 打开 Mini。若仍显示旧角色，重新打开 Codex 即可。
 
-安装包包含本仓库的安装脚本和构建源码。安装器会备份同名旧版本。首次安装需要几分钟。若 Codex 请求联网、执行脚本或写入用户目录的权限，请在本机确认。公开安装版用四张新绘制的思念表情和围巾图标，支持八向跑步、敬礼、鼠标跟随、左右击掌和四种待机。上游素材的来源和原作品声明见下文。[查看更新记录](CHANGELOG.md)
+安装器会备份同名旧版本。首次安装需要几分钟。若 Codex 请求联网、执行脚本或写入用户目录的权限，请在本机确认。公开安装版用四张新绘制的思念表情和围巾图标，支持八向跑步、敬礼、鼠标跟随、左右击掌和四种待机。上游素材的来源和原作品声明见下文。[查看更新记录](CHANGELOG.md)
 
 ## 来源与作品声明
 
